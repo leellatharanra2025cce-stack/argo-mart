@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Mart - Fresh from Farm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5; /* Lighter background */
+        }
+        .text-agro-green {
+            color: #10B981; /* Brighter Green */
+        }
+        .bg-agro-dark {
+            background-color: #1f2937; /* Darker Slate Gray */
+        }
+        /* Custom gradient for the Welcome Banner */
+        .sidebar-left {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                              url('https://placehold.co/800x800/10B981/FFFFFF?text=AGRO+MART+BG'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .discount-banner {
+            /* Retain dark green background image */
+            background-image: url('https://placehold.co/800x250/06753C/FFFFFF?text=BIG+DISCOUNT+OFFER');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-icon {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(16, 185, 129, 0.3);
+        }
+        .filter-btn.active {
+            background-color: #10B981;
+            color: white;
+            border-color: #10B981;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Header/Navigation Bar -->
+    <header class="bg-agro-dark text-white shadow-xl sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-16 px-4 sm:px-6 lg:px-8">
+            <h1 class="text-xl font-bold text-agro-green">AGRO MART</h1>
+            
+            <!-- Location and Search -->
+            <div class="flex items-center space-x-4 w-full max-w-xl">
+                <button id="update-location-btn" class="text-sm px-3 py-1 rounded-full border border-gray-500 hover:bg-gray-700 transition">
+                    Update Location
+                </button>
+                <div class="flex items-center bg-gray-100 rounded-full px-4 py-2 w-full shadow-inner">
+                    <input type="text" id="search-input" placeholder="Search in agro mart..." class="w-full text-sm text-gray-800 outline-none bg-transparent">
+                    <span class="text-gray-500 ml-2">🔍</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-sm hover:text-agro-green transition">Account & Details</a>
+                <span class="text-2xl cursor-pointer hover:text-agro-green">🛒</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area: Two Columns -->
+    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+
+        <!-- Column 1 (Left): Welcome Banner (2/3 width on desktop) -->
+        <div class="lg:col-span-1 sidebar-left p-12 flex flex-col justify-center items-center text-center rounded-xl h-[80vh] min-h-[600px] shadow-2xl">
+            <div class="bg-black bg-opacity-40 p-8 rounded-xl backdrop-blur-sm">
+                <h2 class="text-3xl text-white font-light mb-4 tracking-widest">FRESHNESS DELIVERED</h2>
+                <h1 class="text-6xl font-extrabold text-agro-green tracking-wide leading-tight">AGRO MART</h1>
+            </div>
+        </div>
+
+        <!-- Column 2 (Right): Product Listings and Promotions (2/3 width on desktop) -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Section 1: Fresh from Farm -->
+            <div class="bg-white p-6 rounded-xl shadow-lg flex items-center space-x-6">
+                <div class="w-1/3 rounded-lg overflow-hidden product-image-container h-32">
+                    <img src="https://placehold.co/200x150/d4edda/228B22?text=ROOTS" alt="Root vegetables" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-4xl font-extrabold tracking-tight w-2/3">FRESH FROM FARM <span class="text-agro-green">DAILY</span></h3>
+            </div>
+
+            <!-- Section 2: Organic Veggies -->
+            <div class="bg-yellow-50 p-6 rounded-xl shadow-lg flex items-center space-x-6">
+                <h3 class="text-4xl font-extrabold tracking-tight w-1/2 text-gray-700">ORGANIC VEGGIES</h3>
+                <div class="w-1/2 rounded-lg overflow-hidden product-image-container h-32">
+                    <img src="https://placehold.co/300x150/f0fff0/5cb85c?text=GREENS" alt="Green organic vegetables" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Section 3: Discount Banner (Spacing Enhanced) -->
+            <div class="discount-banner h-56 rounded-xl shadow-xl flex justify-center items-center p-10 text-white">
+                <div class="text-center">
+                    <!-- Increased mb-4 for more space -->
+                    <br><p class="text-7xl font-black tracking-tighter leading-none text-white mb-4">
+                        20% OFF
+                    </p>
+                    <!-- Increased mt-4 for more space -->
+                   <br><br> <p class="text-4xl font-bold mt-4 mb-4">
+                        TODAY ONLY
+                    </p>
+                    <button onclick="alert('Offer code applied!')" class="mt-4 px-6 py-2 bg-yellow-400 text-gray-900 font-black uppercase rounded-full hover:bg-yellow-500 transition shadow-md">
+                        SHOP NOW
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section 4: Dynamic Product Icons and Quick Links -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h4 class="text-3xl font-bold mb-6 border-b pb-3 text-agro-green">Quick Shop (Searchable)</h4>
+                
+                <!-- Filter Buttons -->
+                <div id="filter-controls" class="flex flex-wrap gap-2 mb-4 border-b pb-4">
+                    <button class="filter-btn active px-4 py-1 text-sm border rounded-full hover:bg-gray-100 transition" data-filter="">All Products</button>
+                    <button class="filter-btn px-4 py-1 text-sm border rounded-full hover:bg-gray-100 transition" data-filter="greens">Greens</button>
+                    <button class="filter-btn px-4 py-1 text-sm border rounded-full hover:bg-gray-100 transition" data-filter="roots">Roots</button>
+                    <button class="filter-btn px-4 py-1 text-sm border rounded-full hover:bg-gray-100 transition" data-filter="fruit">Fruits</button>
+                    <button class="filter-btn px-4 py-1 text-sm border rounded-full hover:bg-gray-100 transition" data-filter="spices">Spices</button>
+                </div>
+
+                <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-6 text-center">
+                    <!-- Products rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-agro-dark text-white p-6 mt-8">
+        <div class="max-w-7xl mx-auto flex justify-center space-x-12 text-sm md:text-base">
+            <a href="#" class="hover:text-green-400 transition">Contact</a>
+            <a href="#" class="hover:text-green-400 transition">Help</a>
+            <a href="#" class="hover:text-green-400 transition">About Us</a>
+            <a href="#" class="hover:text-green-400 transition">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT ---
+        
+        // Product Data for Dynamic Filtering (Tags updated for new categories)
+        const products = [
+            { name: "Onion", tag: "roots", emoji: "🧅" },
+            { name: "Eggs", tag: "dairy", emoji: "🥚" },
+            { name: "Chili", tag: "spices", emoji: "🌶" },
+            { name: "Carrot", tag: "roots", emoji: "🥕" },
+            { name: "Tomato", tag: "fruit", emoji: "🍅" },
+            { name: "Garlic", tag: "spices", emoji: "🧄" },
+            { name: "Peas", tag: "greens", emoji: "🫛" },
+            { name: "Corn", tag: "greens", emoji: "🌽" },
+            { name: "Cabbage", tag: "greens", emoji: "🥬" },
+            { name: "Gourd", tag: "greens", emoji: "🥒" },
+        ];
+
+        const searchInput = document.getElementById('search-input');
+        const productGrid = document.getElementById('product-grid');
+        const updateLocationBtn = document.getElementById('update-location-btn');
+        const filterControls = document.getElementById('filter-controls');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Function to render the product grid based on search filter AND category filter
+        function renderProducts(searchFilter = '', categoryFilter = '') {
+            const lowerSearchFilter = searchFilter.toLowerCase();
+            const lowerCategoryFilter = categoryFilter.toLowerCase();
+
+            const filteredProducts = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(lowerSearchFilter) || p.tag.includes(lowerSearchFilter);
+                const matchesCategory = lowerCategoryFilter === '' || p.tag === lowerCategoryFilter;
+                
+                return matchesSearch && matchesCategory;
+            });
+
+            productGrid.innerHTML = filteredProducts.map(p => `
+                <div class="product-icon p-3 bg-gray-50 rounded-lg shadow-inner cursor-pointer" 
+                     data-name="${p.name}" data-tag="${p.tag}" title="${p.name}" 
+                     onclick="alert('Added ${p.name} to cart!')">
+                    <span class="text-5xl">${p.emoji}</span>
+                    <p class="text-xs text-agro-green mt-1 font-semibold">${p.name.toUpperCase()}</p>
+                </div>
+            `).join('');
+
+            // If no products match the search query
+            if (filteredProducts.length === 0) {
+                 productGrid.innerHTML = <p class="col-span-5 text-gray-500 py-6">No products found matching your search and category filter.</p>;
+            }
+        }
+
+        // --- Event Listeners ---
+        
+        // 1. Dynamic Search Filter
+        searchInput.addEventListener('input', (e) => {
+            // When typing, reset category filter to 'All'
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            filterButtons[0].classList.add('active'); // Set 'All Products' to active
+            renderProducts(e.target.value, '');
+        });
+
+        // 2. Category Filter Buttons
+        filterControls.addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-btn')) {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to the clicked button
+                e.target.classList.add('active');
+                
+                // Get the filter tag
+                const category = e.target.getAttribute('data-filter');
+                
+                // Clear the search input when a category filter is selected
+                searchInput.value = '';
+
+                renderProducts('', category);
+            }
+        });
+
+
+        // 3. Update Location Button
+        updateLocationBtn.addEventListener('click', function() {
+            alert('Location update feature initiated. Enter your address to check delivery availability.');
+        });
+        
+        // Initial render on page load
+        renderProducts('', '');
+    </script>
+</body>
+</html>
